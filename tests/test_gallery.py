@@ -731,6 +731,7 @@ class OneBotTests(unittest.IsolatedAsyncioTestCase):
     async def test_base64_limits(self):
         image = image_segment(encoded(), True)
         self.assertEqual(image["data"]["sub_type"], 1)
+        self.assertEqual(image["data"]["subType"], 1)
         self.assertEqual(await download_image(Bot(), None, image["data"], 10000), encoded())
         with self.assertRaises(ValueError):
             await download_image(Bot(), None, image["data"], 1)

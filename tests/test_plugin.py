@@ -367,6 +367,7 @@ class PluginTests(unittest.IsolatedAsyncioTestCase):
         segment = event.bot.calls[-1][1]["message"][0]
         self.assertEqual(segment["type"], "image")
         self.assertEqual(segment["data"]["sub_type"], 0)
+        self.assertEqual(segment["data"]["subType"], 0)
         self.assertTrue(event.stopped)
 
     async def test_help_uses_session_prefix_and_handles_read_failure(self):

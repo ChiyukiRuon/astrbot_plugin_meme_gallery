@@ -96,9 +96,11 @@ async def download_image(bot, session: aiohttp.ClientSession, image: dict, limit
 
 
 def image_segment(data: bytes, as_meme: bool) -> dict:
+    subtype = 1 if as_meme else 0
     return {"type": "image", "data": {
         "file": "base64://" + base64.b64encode(data).decode("ascii"),
-        "sub_type": 1 if as_meme else 0,
+        "sub_type": subtype,
+        "subType": subtype,
     }}
 
 
